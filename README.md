@@ -1,6 +1,6 @@
 # LightsOut
 
-[![LightsOut](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=0df9631e3df5)](https://cupid.hackclub.com/play/vvcsxbykfq)
+[![LightsOut](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=62427f8387d7)](https://cupid.hackclub.com/play/vvcsxbykfq)
 
 You have to dodge red squares. Its a really simple game.
 

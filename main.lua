@@ -36,6 +36,7 @@ function love.load()
 
   musicSource = love.audio.newSource("music/song.wav", "static")
   musicSource:setLooping(true)
+  musicSource:setVolume(0.5)
   lightAudioSource = love.audio.newSource("sfx/lightFlicking.wav", "stream")
 
   math.randomseed(os.time())
@@ -123,12 +124,6 @@ function love.update(dt)
     love.audio.play(lightAudioSource)
   end
 
-  if lightsOut then
-    if checkForHit(player) then
-      gameOver = true
-    end
-  end
-
   if level < 3 then
     lightsOutSeconds = 0.5
     secondsToWait = 5
@@ -188,6 +183,12 @@ function love.update(dt)
     end
     enemiesNumber = num
   end
+
+  if lightsOut then
+    if checkForHit(player) then
+      gameOver = true
+    end
+  end
 end
 
 function love.draw()
@@ -215,6 +216,11 @@ function love.draw()
   love.graphics.setColor(1, 0.35, 0.5)
   drawSprite(images.player, player)
   -- Player --
+
+  -- Level Display --
+  love.graphics.print("Level: ", 300, 0, 0, 2, 2)
+  love.graphics.print(level, 375, 0, 0, 2, 2)
+  -- Level Display --
 
   -- Enemies --
   love.graphics.setColor(0.25, 0.35, 0.5)
