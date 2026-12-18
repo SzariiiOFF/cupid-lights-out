@@ -2,7 +2,7 @@
 
 [![LightsOut](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=62427f8387d7)](https://cupid.hackclub.com/play/vvcsxbykfq)
 
-You have to dodge red squares. Its a really simple game.
+You have to dodge red squares and the game gets faster every time. Its a really simple game.
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/vvcsxbykfq)**
 
