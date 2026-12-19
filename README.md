@@ -1,8 +1,11 @@
 # LightsOut
 
-[![LightsOut](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=62427f8387d7)](https://cupid.hackclub.com/play/vvcsxbykfq)
+[![LightsOut](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=3df1927b84a8)](https://cupid.hackclub.com/play/vvcsxbykfq)
 
-You have to dodge red squares and the game gets faster every time. Its a really simple game.
+Doge fire And dont stand in place.
+
+Controlls:
+WSAD to move
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/vvcsxbykfq)**
 
