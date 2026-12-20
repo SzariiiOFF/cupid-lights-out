@@ -1,11 +1,14 @@
-# LightsOut
+# Lights Out
 
-[![LightsOut](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=3df1927b84a8)](https://cupid.hackclub.com/play/vvcsxbykfq)
+[![Lights Out](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=3df1927b84a8)](https://cupid.hackclub.com/play/vvcsxbykfq)
 
 Doge fire And dont stand in place.
 
 Controlls:
 WSAD to move
+
+M to Mute Music
+K to Mute SFX
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/vvcsxbykfq)**
 

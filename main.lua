@@ -36,12 +36,16 @@ local flames = {}
 local flameLifeTime = 2.5
 local spawnFrequency = 0.15
 local spawnTime = 0
+local flameSize = 0
 -- Player Flame --
 
--- Audio Sources --
-local musicSource
-local lightAudioSource
--- Audio Sources --
+-- Audio --
+local musicSource -- Music Audio Source
+local lightAudioSource -- Light SFX Audio Source
+
+local stopMusic = false
+local stopSFX = false
+-- Audio --
 
 -- Outer Walls Variable --
 local walls =
@@ -234,10 +238,30 @@ local function MovementKeyDetection(dt)
 end
 -- Movement --
 
+--- Key Detection ---
+local mKeyDebound = false
+local kKeyDebound = false
+
 local function KeyDetection()
-  -- Game Quiting --
-  if love.keyboard.isDown("escape") then love.event.quit() end
-  -- Game Quiting --
+  if love.keyboard.isDown("escape") then love.event.quit() end -- Game Quiting
+
+  -- Music Muting --
+  if love.keyboard.isDown("m") and mKeyDebound == false then
+    mKeyDebound = true
+    stopMusic = not stopMusic
+  elseif not love.keyboard.isDown("m") then
+    mKeyDebound = false
+  end
+  -- Music Muting --
+
+  -- SFX Muting --
+  if love.keyboard.isDown("k") and kKeyDebound == false then
+    kKeyDebound = true
+    stopSFX = not stopSFX
+  elseif not love.keyboard.isDown("k") then
+    kKeyDebound = false
+  end
+  -- SFX Muting --
 end
 --- Key Detection ---
 
@@ -273,24 +297,39 @@ function map(value, inMin, inMax, outMin, outMax)
 end
 -- Map Function --
 
-local flameSize = 0
 -- Update Function --
 function love.update(dt)
+  -- Keyboard Key Detection --
+  KeyDetection()
+  -- Keyboard Key Detection --
+
   -- Game Over --
   if gameOver then
     if musicSource:isPlaying() then
-      --love.audio.stop(musicSource)
+      love.audio.stop(musicSource)
     end
 
     return
   end
   -- Game Over --
 
-  -- Game Music Start --
-  if not musicSource:isPlaying() and not gameOver then
-    --love.audio.play(musicSource)
+  -- Game Music --
+  if not musicSource:isPlaying() and not gameOver and not stopMusic then
+    love.audio.play(musicSource)
+  elseif stopMusic then
+    musicSource:setVolume(0)
+  elseif stopMusic == false then
+    musicSource:setVolume(0.5)
   end
-  -- Game Music Start --
+  -- Game Music --
+
+  -- SFX --
+  if stopSFX then
+    lightAudioSource:setVolume(0)
+  else
+    lightAudioSource:setVolume(0.5)
+  end
+  -- SFX --
 
   seconds = seconds - dt
 
@@ -304,7 +343,7 @@ function love.update(dt)
     end
     lightsOut = not lightsOut
 
-    --love.audio.play(lightAudioSource)
+    love.audio.play(lightAudioSource)
   end
 
   -- Game Difficulty Change --
