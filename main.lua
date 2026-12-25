@@ -21,6 +21,8 @@ local seconds = 5
 local lightsOutSeconds = 0.5
 -- Lights Variables --
 
+local paused = false
+
 -- Enemy Variables --
 local enemyNewPos = {}
 local enemiesNumber = 0
@@ -243,9 +245,19 @@ end
 --- Key Detection ---
 local mKeyDebound = false
 local kKeyDebound = false
+local pauseKeyDebounce = false
 
 local function KeyDetection()
-  if love.keyboard.isDown("escape") then love.event.quit() end -- Game Quiting
+  -- Game pausing --
+  if love.keyboard.isDown("escape") or love.keyboard.isDown("q") then
+    if not pauseKeyDebounce then
+      paused = not paused
+    end
+    pauseKeyDebounce = true
+  else
+    pauseKeyDebounce = false
+  end
+  -- Game pausing --
 
   -- Music Muting --
   if love.keyboard.isDown("m") and mKeyDebound == false then
@@ -304,6 +316,10 @@ function love.update(dt)
   -- Keyboard Key Detection --
   KeyDetection()
   -- Keyboard Key Detection --
+
+  if paused then
+    return
+  end
 
   -- Game Over --
   if gameOver then
@@ -542,6 +558,13 @@ function love.draw()
   love.graphics.print("Level: ", 15, 0, 0, 2, 2)
   love.graphics.print(level, 85, 0, 0, 2, 2)
   -- Level Display --
+
+  if paused then
+    love.graphics.setColor(0, 0, 0, 0.5)
+    love.graphics.rectangle("fill", 0, 0, WIDTH, HEIGHT)
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.print("Paused", 300, 25, 0, 5, 5)
+  end
 end
 -- Main Draw Function --
 --- Drawing ---

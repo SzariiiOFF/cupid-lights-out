@@ -2,10 +2,12 @@
 
 [![Lights Out](https://cupid.hackclub.com/api/games/vvcsxbykfq/thumbnail.png?v=3df1927b84a8)](https://cupid.hackclub.com/play/vvcsxbykfq)
 
-Doge fire And dont stand in place.
+Doge fire and keep moving.
 
 Controlls:
 WSAD to move
+
+Escape or "q" to pause
 
 M to Mute Music
 K to Mute SFX
