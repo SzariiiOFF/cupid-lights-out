@@ -2,6 +2,8 @@
 local WIDTH, HEIGHT = 800, 600
 -- Window Size --
 
+local cupid = require("cupid")
+
 local images = {}
 local animations = {}
 
@@ -415,6 +417,12 @@ function love.update(dt)
     gameOver = true
   end
   -- Player Hit Detection --
+
+  if gameOver then
+    if cupid.load("highscore", 0) < level then
+      cupid.save("highscore", level)
+    end
+  end
 end
 -- Update Function --
 
@@ -447,13 +455,15 @@ function love.draw()
   if gameOver then
     love.graphics.clear(0, 0, 0)
     love.graphics.setColor(0.65, 0, 0)
-    love.graphics.print("Game Over", 225, 150, 0, 5, 5)
+    love.graphics.print("Game Over", 225, 25, 0, 5, 5)
     love.graphics.setColor(0.1, 0.4, 0.25)
     love.graphics.rectangle("fill", 225, 350, 350, 75)
     love.graphics.setColor(1, 1, 1)
     love.graphics.print("Play again", 310, 360, 0, 3, 3)
     love.graphics.print("Levels: ", 310, 250, 0, 3, 3)
     love.graphics.print(level - 1, 450, 250, 0, 3, 3)
+    love.graphics.print("Highscore: ", 250, 175, 0, 3, 3)
+    love.graphics.print(cupid.load("highscore", 0), 450, 175, 0, 3, 3)
     return
   end
   -- Game Over Screen --
